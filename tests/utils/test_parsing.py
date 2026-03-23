@@ -1,15 +1,17 @@
 # LIb
 from io import BytesIO
 from unittest.mock import patch
+
 import pytest
+
 # App
 from methylprep.utils.parsing import (
     bytes_to_int,
+    npread,
     read_byte,
     read_char,
     read_int,
     read_long,
-    read_results,
     read_short,
     read_string,
 )
@@ -56,7 +58,7 @@ class TestConvertToInt():
 class TestReadBinary():
     def test_read_results(self, file_obj):
         infile = file_obj(b'\xce\x00\xce\x00\x90\xbf\xa1\x00')
-        result = read_results(infile, read_int, 2)
+        result = npread(infile, read_int, 2)
         assert result == [13500622, 10600336]
 
 
